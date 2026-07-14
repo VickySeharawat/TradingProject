@@ -1,0 +1,8 @@
+{
+  "authenticated": false,
+  "base_url": "https://testnet.delta.exchange",
+  "checks": {},
+  "completed_at": null,
+  "environment": "testnet",
+  "started_at": "2026-07-13T12:02:52.647172+00:00"
+}

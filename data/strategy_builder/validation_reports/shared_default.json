@@ -1,0 +1,362 @@
+{
+  "forward_paper": {
+    "accepted_decisions": 31,
+    "clean": false,
+    "closed_trades": 28,
+    "decisions": 10153,
+    "duration_days": 22.7424,
+    "iterations": 5081,
+    "last_iteration_at": "2026-07-13T12:04:33.251212+00:00",
+    "reconciliation_errors": 0,
+    "started_at": "2026-06-20T18:15:34.263947+00:00",
+    "strategy_id": "crypto_default",
+    "unhandled_exceptions": 9
+  },
+  "historical": {
+    "assumptions": {
+      "execution": "next_frame",
+      "fee_bps": 5.0,
+      "fill_mode": "next_open",
+      "funding_bps": 0.0,
+      "slippage_bps": 2.0
+    },
+    "distribution": {
+      "average_loss": 0.0,
+      "average_r": 0.0,
+      "average_win": 0.0,
+      "best_trade": 0.0,
+      "breakeven": 0,
+      "long_trades": 0,
+      "losses": 0,
+      "short_trades": 0,
+      "wins": 0,
+      "worst_trade": 0.0
+    },
+    "equity_curve": [],
+    "frame_count": 1816,
+    "metrics": {
+      "expectancy": 0.0,
+      "max_drawdown": 0.0,
+      "net_pnl": 0,
+      "profit_factor": null,
+      "total_trades": 0,
+      "win_rate": 0.0
+    },
+    "strategy_id": "shared_default",
+    "trades": []
+  },
+  "out_of_sample": {
+    "assumptions": {
+      "execution": "next_frame",
+      "fee_bps": 5.0,
+      "fill_mode": "next_open",
+      "funding_bps": 0.0,
+      "slippage_bps": 2.0
+    },
+    "distribution": {
+      "average_loss": 0.0,
+      "average_r": 0.0,
+      "average_win": 0.0,
+      "best_trade": 0.0,
+      "breakeven": 0,
+      "long_trades": 0,
+      "losses": 0,
+      "short_trades": 0,
+      "wins": 0,
+      "worst_trade": 0.0
+    },
+    "equity_curve": [],
+    "frame_count": 606,
+    "metrics": {
+      "expectancy": 0.0,
+      "max_drawdown": 0.0,
+      "net_pnl": 0,
+      "profit_factor": null,
+      "total_trades": 0,
+      "win_rate": 0.0
+    },
+    "strategy_id": "shared_default",
+    "trades": []
+  },
+  "promotion_gate": {
+    "checks": {
+      "backtest_trades": false,
+      "exceptions_clean": false,
+      "forward_paper_duration": true,
+      "out_of_sample_trades": false,
+      "positive_expectancy": false,
+      "profit_factor": false,
+      "reconciliation_clean": true,
+      "walk_forward_stable": false
+    },
+    "failed_checks": [
+      "backtest_trades",
+      "out_of_sample_trades",
+      "positive_expectancy",
+      "profit_factor",
+      "walk_forward_stable",
+      "exceptions_clean"
+    ],
+    "live_eligible": false,
+    "operator_approved": false,
+    "passed": false,
+    "reason": "Promotion blocked: backtest_trades, out_of_sample_trades, positive_expectancy, profit_factor, walk_forward_stable, exceptions_clean",
+    "testnet_eligible": false,
+    "testnet_execution_passed": false,
+    "thresholds": {
+      "backtest_trades": 100,
+      "forward_paper_days": 7,
+      "out_of_sample_trades": 30,
+      "profit_factor": 1.2
+    }
+  },
+  "quality_checklist": {
+    "checks": {
+      "backtest_fees_slippage": {
+        "fee_bps": 5.0,
+        "passed": true,
+        "slippage_bps": 2.0,
+        "source": "historical_assumptions"
+      },
+      "candle_warmup_complete": {
+        "passed": false,
+        "source": "rule_evidence_warmup"
+      },
+      "forward_paper_minimum_duration": {
+        "duration_days": 22.7424,
+        "passed": true,
+        "source": "forward_paper"
+      },
+      "kill_switch_tested": {
+        "passed": false,
+        "source": "live_guard_required"
+      },
+      "live_adapter_production_only": {
+        "passed": false,
+        "source": "live_guard_required"
+      },
+      "no_stale_source_data": {
+        "failed_rules": [],
+        "passed": true,
+        "source": "rule_evidence_is_stale"
+      },
+      "operator_approval_recorded": {
+        "passed": false,
+        "source": "operator_approval"
+      },
+      "out_of_sample_completed": {
+        "passed": true,
+        "source": "out_of_sample"
+      },
+      "product_ids_resolved": {
+        "passed": false,
+        "source": "live_guard_required"
+      },
+      "reconciliation_clean": {
+        "passed": false,
+        "source": "forward_paper"
+      },
+      "rule_evidence_generated": {
+        "frame_count": 2422,
+        "passed": true,
+        "rule_count": 9,
+        "source": "backtest_frames"
+      },
+      "strategy_schema_validates": {
+        "passed": true,
+        "source": "strategy_definition_validation"
+      },
+      "testnet_execution_completed": {
+        "passed": false,
+        "source": "testnet_validation"
+      },
+      "walk_forward_stable": {
+        "passed": false,
+        "source": "walk_forward"
+      }
+    },
+    "failed_checks": [
+      "product_ids_resolved",
+      "candle_warmup_complete",
+      "walk_forward_stable",
+      "testnet_execution_completed",
+      "reconciliation_clean",
+      "kill_switch_tested",
+      "operator_approval_recorded",
+      "live_adapter_production_only"
+    ],
+    "passed": false
+  },
+  "walk_forward": {
+    "profitable_segments": 0,
+    "segment_count": 5,
+    "segments": [
+      {
+        "assumptions": {
+          "execution": "next_frame",
+          "fee_bps": 5.0,
+          "fill_mode": "next_open",
+          "funding_bps": 0.0,
+          "slippage_bps": 2.0
+        },
+        "distribution": {
+          "average_loss": 0.0,
+          "average_r": 0.0,
+          "average_win": 0.0,
+          "best_trade": 0.0,
+          "breakeven": 0,
+          "long_trades": 0,
+          "losses": 0,
+          "short_trades": 0,
+          "wins": 0,
+          "worst_trade": 0.0
+        },
+        "equity_curve": [],
+        "frame_count": 605,
+        "metrics": {
+          "expectancy": 0.0,
+          "max_drawdown": 0.0,
+          "net_pnl": 0,
+          "profit_factor": null,
+          "total_trades": 0,
+          "win_rate": 0.0
+        },
+        "strategy_id": "shared_default",
+        "trades": []
+      },
+      {
+        "assumptions": {
+          "execution": "next_frame",
+          "fee_bps": 5.0,
+          "fill_mode": "next_open",
+          "funding_bps": 0.0,
+          "slippage_bps": 2.0
+        },
+        "distribution": {
+          "average_loss": 0.0,
+          "average_r": 0.0,
+          "average_win": 0.0,
+          "best_trade": 0.0,
+          "breakeven": 0,
+          "long_trades": 0,
+          "losses": 0,
+          "short_trades": 0,
+          "wins": 0,
+          "worst_trade": 0.0
+        },
+        "equity_curve": [],
+        "frame_count": 605,
+        "metrics": {
+          "expectancy": 0.0,
+          "max_drawdown": 0.0,
+          "net_pnl": 0,
+          "profit_factor": null,
+          "total_trades": 0,
+          "win_rate": 0.0
+        },
+        "strategy_id": "shared_default",
+        "trades": []
+      },
+      {
+        "assumptions": {
+          "execution": "next_frame",
+          "fee_bps": 5.0,
+          "fill_mode": "next_open",
+          "funding_bps": 0.0,
+          "slippage_bps": 2.0
+        },
+        "distribution": {
+          "average_loss": 0.0,
+          "average_r": 0.0,
+          "average_win": 0.0,
+          "best_trade": 0.0,
+          "breakeven": 0,
+          "long_trades": 0,
+          "losses": 0,
+          "short_trades": 0,
+          "wins": 0,
+          "worst_trade": 0.0
+        },
+        "equity_curve": [],
+        "frame_count": 605,
+        "metrics": {
+          "expectancy": 0.0,
+          "max_drawdown": 0.0,
+          "net_pnl": 0,
+          "profit_factor": null,
+          "total_trades": 0,
+          "win_rate": 0.0
+        },
+        "strategy_id": "shared_default",
+        "trades": []
+      },
+      {
+        "assumptions": {
+          "execution": "next_frame",
+          "fee_bps": 5.0,
+          "fill_mode": "next_open",
+          "funding_bps": 0.0,
+          "slippage_bps": 2.0
+        },
+        "distribution": {
+          "average_loss": 0.0,
+          "average_r": 0.0,
+          "average_win": 0.0,
+          "best_trade": 0.0,
+          "breakeven": 0,
+          "long_trades": 0,
+          "losses": 0,
+          "short_trades": 0,
+          "wins": 0,
+          "worst_trade": 0.0
+        },
+        "equity_curve": [],
+        "frame_count": 605,
+        "metrics": {
+          "expectancy": 0.0,
+          "max_drawdown": 0.0,
+          "net_pnl": 0,
+          "profit_factor": null,
+          "total_trades": 0,
+          "win_rate": 0.0
+        },
+        "strategy_id": "shared_default",
+        "trades": []
+      },
+      {
+        "assumptions": {
+          "execution": "next_frame",
+          "fee_bps": 5.0,
+          "fill_mode": "next_open",
+          "funding_bps": 0.0,
+          "slippage_bps": 2.0
+        },
+        "distribution": {
+          "average_loss": 0.0,
+          "average_r": 0.0,
+          "average_win": 0.0,
+          "best_trade": 0.0,
+          "breakeven": 0,
+          "long_trades": 0,
+          "losses": 0,
+          "short_trades": 0,
+          "wins": 0,
+          "worst_trade": 0.0
+        },
+        "equity_curve": [],
+        "frame_count": 2,
+        "metrics": {
+          "expectancy": 0.0,
+          "max_drawdown": 0.0,
+          "net_pnl": 0,
+          "profit_factor": null,
+          "total_trades": 0,
+          "win_rate": 0.0
+        },
+        "strategy_id": "shared_default",
+        "trades": []
+      }
+    ],
+    "stable": false
+  }
+}

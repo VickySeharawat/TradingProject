@@ -1,0 +1,81 @@
+{
+  "condition_groups": [
+    {
+      "enabled": true,
+      "id": "entry_confirmation",
+      "label": "Entry confirmation",
+      "minimum_score": 100,
+      "operator": "WEIGHTED",
+      "rules": [
+        {
+          "enabled": true,
+          "id": "ema_20_50",
+          "indicator": "ema_fast_slow",
+          "operator": "supports_direction",
+          "params": {
+            "fast": 20,
+            "slow": 50
+          },
+          "required": false,
+          "timeframe": "1h",
+          "type": "indicator_condition",
+          "weight": 100
+        },
+        {
+          "enabled": true,
+          "id": "range_breakout",
+          "indicator": "range_breakout",
+          "operator": "supports_direction",
+          "params": {
+            "lookback": 20
+          },
+          "required": false,
+          "timeframe": "1h",
+          "type": "indicator_condition",
+          "weight": 100
+        }
+      ],
+      "stage": "entry"
+    }
+  ],
+  "entry_action": {
+    "enabled": true,
+    "fallback": "skip",
+    "mode": "paper_market",
+    "timeout_candles": 1
+  },
+  "execution": {
+    "live_enabled": false,
+    "mode": "paper"
+  },
+  "exit_action": {
+    "mode": "fixed",
+    "name": "fixed_with_opposite_signal",
+    "risk_reward_mode": "fixed",
+    "timeframe": "1h"
+  },
+  "id": "btcusd_research_selected_v1",
+  "market": "crypto",
+  "name": "BTCUSD Research-Selected Strategy v1",
+  "risk_policy": {
+    "max_daily_loss": 4500,
+    "max_open_positions": 1,
+    "max_slippage_pct": 0.1,
+    "max_spread_pct": 0.2,
+    "max_stale_data_seconds": 90,
+    "max_trades_per_day": 6,
+    "stop_loss": 1500,
+    "target": 2000
+  },
+  "schema_version": "strategy_builder.v1",
+  "status": "draft",
+  "symbols": [
+    "BTCUSD"
+  ],
+  "tags": [
+    "research-selected",
+    "h4_breakout_trend",
+    "completed-candles",
+    "unpromoted"
+  ]
+}

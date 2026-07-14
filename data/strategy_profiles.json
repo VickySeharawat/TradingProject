@@ -1,0 +1,367 @@
+{
+  "active_profile": "shared_default",
+  "active_profiles": {
+    "crypto": "crypto_default",
+    "nse": "nse_default",
+    "shared": "shared_default"
+  },
+  "options": {
+    "entry_fallbacks": [
+      "skip",
+      "market_after_timeout",
+      "reevaluate"
+    ],
+    "entry_modes": [
+      "market",
+      "limit_at_liquidity",
+      "vwap_pullback",
+      "ma_pullback",
+      "hybrid"
+    ],
+    "exit_strategies": [
+      "fixed",
+      "atr_trailing",
+      "supertrend_reversal",
+      "ema_reversal",
+      "vwap_reclaim_loss",
+      "hh_ll_break",
+      "order_block_invalidation"
+    ],
+    "indicators": [
+      "vwap",
+      "ema_9_21",
+      "ema_fast_slow",
+      "supertrend",
+      "macd",
+      "rsi",
+      "cpr",
+      "range_breakout"
+    ],
+    "pullback_units": [
+      "rupees",
+      "percent",
+      "atr"
+    ],
+    "timeframes": [
+      "1m",
+      "5m",
+      "15m"
+    ]
+  },
+  "profiles": {
+    "crypto_default": {
+      "entry_execution": {
+        "enabled": true,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.0,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": false,
+        "use_ma_pullback": false,
+        "use_vwap_pullback": false
+      },
+      "entry_gate_enabled": true,
+      "exit_strategy": {
+        "name": "ema_reversal",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "dynamic_exit",
+        "timeframe": "15m"
+      },
+      "indicator_weights": {
+        "cpr": 0.0,
+        "ema_9_21": 1.0,
+        "ema_fast_slow": 0.0,
+        "macd": 0.0,
+        "range_breakout": 0.0,
+        "rsi": 0.0,
+        "supertrend": 0.0,
+        "vwap": 0.0
+      },
+      "market": "crypto",
+      "min_strategy_confirmation": 0.0,
+      "min_trend_score": 70.0,
+      "name": "Crypto Unified Profile",
+      "risk_limits": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 1000.0,
+        "max_loss_per_trade": 100.0,
+        "max_open_positions": 6,
+        "max_open_risk": 600.0,
+        "max_position_value": 5000.0,
+        "max_positions_per_symbol": 3,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 20,
+        "min_risk_reward": 2.0,
+        "stop_loss": 100.0,
+        "target": 300.0
+      },
+      "timeframe_weights": {
+        "15m": 0.5,
+        "1m": 0.15,
+        "5m": 0.35
+      },
+      "timeframes": [
+        "5m",
+        "1m",
+        "15m"
+      ],
+      "trend_indicators": [
+        "ema_9_21"
+      ],
+      "trend_rules": [
+        {
+          "enabled": true,
+          "id": "rule_1m_vwap",
+          "indicator": "ema_9_21",
+          "required": true,
+          "timeframe": "5m",
+          "weight": 35.0
+        },
+        {
+          "enabled": true,
+          "id": "rule_1781883808895_216398db2dc4d8",
+          "indicator": "ema_9_21",
+          "required": true,
+          "timeframe": "1m",
+          "weight": 15.0
+        },
+        {
+          "enabled": true,
+          "id": "rule_1781890096664_d847b3f846966",
+          "indicator": "ema_9_21",
+          "required": true,
+          "timeframe": "15m",
+          "weight": 50.0
+        }
+      ]
+    },
+    "nse_default": {
+      "entry_execution": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.25,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": false,
+        "use_ma_pullback": false,
+        "use_vwap_pullback": true
+      },
+      "entry_gate_enabled": false,
+      "exit_strategy": {
+        "name": "hh_ll_break",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "dynamic_exit",
+        "timeframe": "1m"
+      },
+      "indicator_weights": {
+        "cpr": 0.0,
+        "ema_9_21": 1.0,
+        "ema_fast_slow": 0.0,
+        "macd": 0.0,
+        "range_breakout": 0.0,
+        "rsi": 0.0,
+        "supertrend": 0.0,
+        "vwap": 0.0
+      },
+      "market": "nse",
+      "min_strategy_confirmation": 70.0,
+      "min_trend_score": 60.0,
+      "name": "NSE Unified Profile",
+      "risk_limits": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 3000.0,
+        "max_loss_per_trade": 1000.0,
+        "max_open_positions": 3,
+        "max_open_risk": 3000.0,
+        "max_position_value": 10000.0,
+        "max_positions_per_symbol": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 5,
+        "min_risk_reward": 1.5,
+        "stop_loss": 1000.0,
+        "target": 2000.0
+      },
+      "timeframe_weights": {
+        "15m": 0.0,
+        "1m": 1.0,
+        "5m": 0.0
+      },
+      "timeframes": [
+        "1m"
+      ],
+      "trend_indicators": [
+        "ema_9_21"
+      ],
+      "trend_rules": [
+        {
+          "enabled": true,
+          "id": "rule_1m_ema_9_21",
+          "indicator": "ema_9_21",
+          "required": false,
+          "timeframe": "1m",
+          "weight": 100.0
+        }
+      ]
+    },
+    "shared_default": {
+      "entry_execution": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.25,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": true,
+        "use_ma_pullback": true,
+        "use_vwap_pullback": true
+      },
+      "entry_gate_enabled": false,
+      "exit_strategy": {
+        "name": "fixed",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "fixed",
+        "timeframe": "1m"
+      },
+      "indicator_weights": {
+        "cpr": 0.1,
+        "ema_9_21": 0.25,
+        "ema_fast_slow": 0.2,
+        "macd": 0.15,
+        "range_breakout": 0.1,
+        "rsi": 0.1,
+        "supertrend": 0.25,
+        "vwap": 0.1
+      },
+      "market": "shared",
+      "min_strategy_confirmation": 70.0,
+      "min_trend_score": 60.0,
+      "name": "Shared Unified Profile",
+      "risk_limits": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 3000.0,
+        "max_loss_per_trade": 1000.0,
+        "max_open_positions": 3,
+        "max_open_risk": 3000.0,
+        "max_position_value": 10000.0,
+        "max_positions_per_symbol": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 5,
+        "min_risk_reward": 1.5,
+        "stop_loss": 1000.0,
+        "target": 2000.0
+      },
+      "timeframe_weights": {
+        "15m": 0.25,
+        "1m": 0.4,
+        "5m": 0.35
+      },
+      "timeframes": [
+        "1m",
+        "5m",
+        "15m"
+      ],
+      "trend_indicators": [
+        "ema_9_21",
+        "supertrend",
+        "macd"
+      ],
+      "trend_rules": [
+        {
+          "enabled": true,
+          "id": "rule_1m_ema_9_21",
+          "indicator": "ema_9_21",
+          "required": false,
+          "timeframe": "1m",
+          "weight": 10.0
+        },
+        {
+          "enabled": true,
+          "id": "rule_1m_supertrend",
+          "indicator": "supertrend",
+          "required": false,
+          "timeframe": "1m",
+          "weight": 10.0
+        },
+        {
+          "enabled": true,
+          "id": "rule_1m_macd",
+          "indicator": "macd",
+          "required": false,
+          "timeframe": "1m",
+          "weight": 6.0
+        },
+        {
+          "enabled": true,
+          "id": "rule_5m_ema_9_21",
+          "indicator": "ema_9_21",
+          "required": false,
+          "timeframe": "5m",
+          "weight": 8.75
+        },
+        {
+          "enabled": true,
+          "id": "rule_5m_supertrend",
+          "indicator": "supertrend",
+          "required": false,
+          "timeframe": "5m",
+          "weight": 8.75
+        },
+        {
+          "enabled": true,
+          "id": "rule_5m_macd",
+          "indicator": "macd",
+          "required": false,
+          "timeframe": "5m",
+          "weight": 5.25
+        },
+        {
+          "enabled": true,
+          "id": "rule_15m_ema_9_21",
+          "indicator": "ema_9_21",
+          "required": false,
+          "timeframe": "15m",
+          "weight": 6.25
+        },
+        {
+          "enabled": true,
+          "id": "rule_15m_supertrend",
+          "indicator": "supertrend",
+          "required": false,
+          "timeframe": "15m",
+          "weight": 6.25
+        },
+        {
+          "enabled": true,
+          "id": "rule_15m_macd",
+          "indicator": "macd",
+          "required": false,
+          "timeframe": "15m",
+          "weight": 3.75
+        }
+      ]
+    }
+  }
+}

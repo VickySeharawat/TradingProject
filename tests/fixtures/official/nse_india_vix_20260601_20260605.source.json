@@ -1,0 +1,12 @@
+{
+  "exchange": "NSE",
+  "dataset": "India VIX historical data",
+  "market_from": "2026-06-01",
+  "market_to": "2026-06-05",
+  "retrieved_at": "2026-06-07",
+  "page_url": "https://www.nseindia.com/reports-indices-historical-vix",
+  "data_url": "https://www.nseindia.com/api/historicalOR/vixhistory?from=01-06-2026&to=05-06-2026&csv=true",
+  "column_definition_url": "https://www.nseindia.com/json/historical/vix-history.json",
+  "sha256": "76ee1e236f0d5772ef15c65425df5647982c8e21ddd910053821ae4ce39be4ff",
+  "notes": "CSV reproduced exactly from NSE's client-side csvmaker column order and API values."
+}

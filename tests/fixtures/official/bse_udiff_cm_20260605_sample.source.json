@@ -1,0 +1,12 @@
+{
+  "exchange": "BSE",
+  "dataset": "Cash-market UDiFF Bhav Copy",
+  "market_date": "2026-06-05",
+  "retrieved_at": "2026-06-07",
+  "page_url": "https://www.bseindia.com/markets/MarketInfo/BhavCopy?ln=en-us",
+  "metadata_url": "https://api.bseindia.com/BseIndiaAPI/api/GetBhavcopydata/w?flag=1&segment=equity&date=20260605",
+  "source_url": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20260605_F_0000.CSV",
+  "full_file_sha256": "8a74805298935a21877e7b6ea9d8ad155eb4bf56cda525e4f775681d41256229",
+  "full_file_rows": 4823,
+  "notes": "Fixture contains the official header and first two data rows."
+}

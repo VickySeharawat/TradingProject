@@ -1,0 +1,105 @@
+{
+  "condition_groups": [
+    {
+      "enabled": true,
+      "id": "entry_confirmation",
+      "label": "Entry confirmation",
+      "minimum_score": 100,
+      "operator": "WEIGHTED",
+      "rules": [
+        {
+          "enabled": true,
+          "id": "structure",
+          "indicator": "hh_ll_structure",
+          "operator": "supports_direction",
+          "params": {
+            "lookback": 6
+          },
+          "required": false,
+          "timeframe": "1h",
+          "type": "indicator_condition",
+          "weight": 100
+        },
+        {
+          "enabled": true,
+          "id": "order_block_invalidation",
+          "indicator": "order_block_invalidation",
+          "operator": "supports_direction",
+          "params": {
+            "impulse_multiplier": 1.5,
+            "lookback": 12
+          },
+          "required": false,
+          "timeframe": "1h",
+          "type": "indicator_condition",
+          "weight": 100
+        }
+      ],
+      "stage": "entry"
+    },
+    {
+      "enabled": true,
+      "id": "market_filters",
+      "label": "Market filters",
+      "minimum_score": 100,
+      "operator": "ALL",
+      "rules": [
+        {
+          "enabled": true,
+          "id": "adx",
+          "indicator": "adx",
+          "operator": ">=",
+          "params": {
+            "period": 14
+          },
+          "required": true,
+          "timeframe": "1h",
+          "type": "indicator_condition",
+          "value": 25,
+          "weight": 100
+        }
+      ],
+      "stage": "filter"
+    }
+  ],
+  "entry_action": {
+    "enabled": true,
+    "fallback": "skip",
+    "mode": "paper_market",
+    "timeout_candles": 1
+  },
+  "execution": {
+    "live_enabled": false,
+    "mode": "paper"
+  },
+  "exit_action": {
+    "mode": "fixed",
+    "name": "fixed_with_opposite_signal",
+    "risk_reward_mode": "fixed",
+    "timeframe": "1h"
+  },
+  "id": "btcusd_robust_builder_search_v1",
+  "market": "crypto",
+  "name": "BTCUSD Robust Builder Search v1",
+  "risk_policy": {
+    "max_daily_loss": 9000,
+    "max_open_positions": 1,
+    "max_slippage_pct": 0.1,
+    "max_spread_pct": 0.2,
+    "max_stale_data_seconds": 90,
+    "max_trades_per_day": 6,
+    "stop_loss": 3000,
+    "target": 250
+  },
+  "schema_version": "strategy_builder.v1",
+  "status": "draft",
+  "symbols": [
+    "BTCUSD"
+  ],
+  "tags": [
+    "optimized",
+    "walk-forward",
+    "completed-candles",
+    "unpromoted"
+  ]
+}

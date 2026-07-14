@@ -1,0 +1,307 @@
+{
+  "index_symbol": "NIFTY",
+  "source_url": "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv",
+  "weight_policy": "equal_weight_until_official_weights_are_available",
+  "constituents": [
+    {
+      "symbol": "ADANIENT",
+      "sector": "Metals & Mining",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "sector": "Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "sector": "Healthcare",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "sector": "Consumer Durables",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "AXISBANK",
+      "sector": "Financial Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "sector": "Automobile and Auto Components",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "sector": "Financial Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "sector": "Financial Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "BEL",
+      "sector": "Capital Goods",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "sector": "Telecommunication",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "CIPLA",
+      "sector": "Healthcare",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "COALINDIA",
+      "sector": "Oil Gas & Consumable Fuels",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "DRREDDY",
+      "sector": "Healthcare",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "EICHERMOT",
+      "sector": "Automobile and Auto Components",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "ETERNAL",
+      "sector": "Consumer Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "GRASIM",
+      "sector": "Construction Materials",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "HCLTECH",
+      "sector": "Information Technology",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "HDFCBANK",
+      "sector": "Financial Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "sector": "Financial Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "HINDALCO",
+      "sector": "Metals & Mining",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "sector": "Fast Moving Consumer Goods",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "ICICIBANK",
+      "sector": "Financial Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "ITC",
+      "sector": "Fast Moving Consumer Goods",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "INFY",
+      "sector": "Information Technology",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "INDIGO",
+      "sector": "Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "sector": "Metals & Mining",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "JIOFIN",
+      "sector": "Financial Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "sector": "Financial Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "LT",
+      "sector": "Construction",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "M&M",
+      "sector": "Automobile and Auto Components",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "MARUTI",
+      "sector": "Automobile and Auto Components",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "sector": "Healthcare",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "NTPC",
+      "sector": "Power",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "NESTLEIND",
+      "sector": "Fast Moving Consumer Goods",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "ONGC",
+      "sector": "Oil Gas & Consumable Fuels",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "POWERGRID",
+      "sector": "Power",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "RELIANCE",
+      "sector": "Oil Gas & Consumable Fuels",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "SBILIFE",
+      "sector": "Financial Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "sector": "Financial Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "SBIN",
+      "sector": "Financial Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "sector": "Healthcare",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "TCS",
+      "sector": "Information Technology",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "TATACONSUM",
+      "sector": "Fast Moving Consumer Goods",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "TMPV",
+      "sector": "Automobile and Auto Components",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "TATASTEEL",
+      "sector": "Metals & Mining",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "TECHM",
+      "sector": "Information Technology",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "TITAN",
+      "sector": "Consumer Durables",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "TRENT",
+      "sector": "Consumer Services",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "sector": "Construction Materials",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "WIPRO",
+      "sector": "Information Technology",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    }
+  ]
+}

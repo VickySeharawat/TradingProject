@@ -1,0 +1,138 @@
+{
+  "condition_groups": [
+    {
+      "enabled": true,
+      "id": "entry",
+      "label": "Price-aware entry",
+      "minimum_score": 100,
+      "operator": "WEIGHTED",
+      "rules": [
+        {
+          "atr_period": 14,
+          "direction_mode": "trend",
+          "enabled": true,
+          "id": "price_vwap_trend",
+          "minimum_distance": 0.0,
+          "normalization": "atr",
+          "operator": "supports_direction",
+          "reference": {
+            "type": "vwap"
+          },
+          "required": false,
+          "source": "close",
+          "timeframe": "4h",
+          "type": "price_condition",
+          "weight": 100
+        },
+        {
+          "enabled": true,
+          "id": "ema_9_21",
+          "indicator": "ema_fast_slow",
+          "operator": "supports_direction",
+          "params": {
+            "fast": 9,
+            "slow": 21
+          },
+          "required": false,
+          "timeframe": "4h",
+          "type": "indicator_condition",
+          "weight": 100
+        }
+      ],
+      "stage": "entry"
+    },
+    {
+      "enabled": true,
+      "id": "filter",
+      "label": "Trend strength",
+      "minimum_score": 100,
+      "operator": "ALL",
+      "rules": [
+        {
+          "enabled": true,
+          "id": "adx",
+          "indicator": "adx",
+          "operator": ">=",
+          "params": {
+            "period": 14
+          },
+          "required": true,
+          "timeframe": "4h",
+          "type": "indicator_condition",
+          "value": 20,
+          "weight": 100
+        }
+      ],
+      "stage": "filter"
+    },
+    {
+      "enabled": true,
+      "id": "historical_filters",
+      "label": "Carry and cross-market filters",
+      "minimum_score": 100,
+      "operator": "ALL",
+      "rules": [
+        {
+          "enabled": true,
+          "id": "funding_normal",
+          "metric": "funding_rate_abs",
+          "operator": "<=",
+          "required": true,
+          "type": "market_condition",
+          "value": 0.03,
+          "weight": 100
+        }
+      ],
+      "stage": "filter"
+    }
+  ],
+  "entry_action": {
+    "enabled": true,
+    "fallback": "skip",
+    "max_pullback_unit": "percent",
+    "max_pullback_value": 0.25,
+    "mode": "percent_pullback",
+    "timeout_candles": 3
+  },
+  "execution": {
+    "live_enabled": false,
+    "mode": "paper"
+  },
+  "exit_action": {
+    "legs": [],
+    "mode": "dynamic",
+    "name": "dynamic_price_exit",
+    "parameters": {
+      "time_stop_candles": 12
+    },
+    "timeframe": "4h"
+  },
+  "id": "btcusd_robust_carry_research_v3",
+  "market": "crypto",
+  "name": "BTCUSD Robust Price + Carry Research v3",
+  "risk_policy": {
+    "lot_size": 0.001,
+    "max_leverage": 2.0,
+    "max_open_positions": 1,
+    "max_slippage_pct": 0.1,
+    "max_spread_pct": 0.2,
+    "max_stale_data_seconds": 90,
+    "risk_per_trade_pct": 1.0,
+    "stop_loss": 1.5,
+    "stop_unit": "atr",
+    "target": 1.5,
+    "target_unit": "r_multiple"
+  },
+  "schema_version": "strategy_builder.v1",
+  "status": "draft",
+  "symbols": [
+    "BTCUSD"
+  ],
+  "tags": [
+    "research-selected",
+    "price-aware",
+    "carry-aware",
+    "paper-only",
+    "unpromoted"
+  ]
+}

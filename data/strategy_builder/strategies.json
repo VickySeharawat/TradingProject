@@ -1,0 +1,1709 @@
+{
+  "active_strategy_by_market": {
+    "crypto": "btcusd_price_aware_research_v2",
+    "nse": "nse_default",
+    "shared": "shared_default"
+  },
+  "schema_version": "strategy_builder.v1",
+  "strategies": {
+    "blank_crypto_1783944274855": {
+      "condition_groups": [
+        {
+          "enabled": false,
+          "id": "market_filters",
+          "label": "Market Filters",
+          "minimum_score": 0,
+          "operator": "ALL",
+          "rules": [],
+          "stage": "filter"
+        },
+        {
+          "enabled": false,
+          "id": "trend",
+          "label": "Entry Conditions",
+          "minimum_score": 60,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "rule_1783944274856_7c3b2574947f",
+              "indicator": "vwap",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 100
+            }
+          ],
+          "stage": "entry"
+        },
+        {
+          "enabled": false,
+          "id": "avoid_conditions",
+          "label": "Avoid Conditions",
+          "minimum_score": 0,
+          "operator": "NOT",
+          "rules": [],
+          "stage": "avoid"
+        }
+      ],
+      "entry_action": {
+        "enabled": false,
+        "fallback": "skip",
+        "mode": "market"
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "name": "fixed",
+        "risk_reward_mode": "fixed",
+        "timeframe": "1m"
+      },
+      "id": "blank_crypto_1783944274855",
+      "market": "crypto",
+      "name": "Blank Strategy Draft",
+      "risk_policy": {
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "archived",
+      "symbols": [
+        "BTCUSD",
+        "ETHUSD"
+      ],
+      "tags": [
+        "draft"
+      ],
+      "updated_at": "2026-07-13T12:04:40.547043+00:00"
+    },
+    "btcusd_15m_dual_trend_test_v1": {
+      "condition_groups": [
+        {
+          "enabled": true,
+          "id": "entry_trend_confirmation",
+          "label": "15m dual-trend confirmation",
+          "minimum_score": 100,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "ema_20_50_15m",
+              "indicator": "ema_fast_slow",
+              "operator": "supports_direction",
+              "params": {
+                "fast": 20,
+                "slow": 50
+              },
+              "required": true,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 45
+            },
+            {
+              "enabled": true,
+              "id": "supertrend_10_3_15m",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {
+                "atr_period": 10,
+                "multiplier": 3
+              },
+              "required": true,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 35
+            },
+            {
+              "enabled": true,
+              "id": "adx_14_15m",
+              "indicator": "adx",
+              "operator": ">=",
+              "params": {
+                "period": 14
+              },
+              "required": true,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "value": 20,
+              "weight": 20
+            }
+          ],
+          "stage": "entry"
+        }
+      ],
+      "entry_action": {
+        "enabled": true,
+        "fallback": "skip",
+        "mode": "paper_market",
+        "timeout_candles": 1
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "mode": "fixed",
+        "name": "fixed",
+        "risk_reward_mode": "fixed",
+        "timeframe": "15m"
+      },
+      "id": "btcusd_15m_dual_trend_test_v1",
+      "market": "crypto",
+      "name": "BTCUSD 15m Dual-Trend Test v1",
+      "risk_policy": {
+        "max_daily_loss": 4500,
+        "max_daily_trades": 6,
+        "max_open_positions": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30,
+        "stop_loss": 1500,
+        "target": 3000
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "draft",
+      "symbols": [
+        "BTCUSD"
+      ],
+      "tags": [
+        "research",
+        "trend",
+        "completed-candles"
+      ]
+    },
+    "btcusd_price_aware_research_v2": {
+      "condition_groups": [
+        {
+          "enabled": true,
+          "id": "entry",
+          "label": "Price-aware entry",
+          "minimum_score": 100,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "atr_period": 14,
+              "direction_mode": "trend",
+              "enabled": true,
+              "id": "price_bollinger20_trend",
+              "minimum_distance": 0.0,
+              "normalization": "atr",
+              "operator": "supports_direction",
+              "reference": {
+                "deviation": 2,
+                "period": 20,
+                "type": "bollinger"
+              },
+              "required": false,
+              "source": "close",
+              "timeframe": "1h",
+              "type": "price_condition",
+              "weight": 100
+            }
+          ],
+          "stage": "entry"
+        },
+        {
+          "enabled": true,
+          "id": "filter",
+          "label": "Trend strength",
+          "minimum_score": 100,
+          "operator": "ALL",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "adx",
+              "indicator": "adx",
+              "operator": ">=",
+              "params": {
+                "period": 14
+              },
+              "required": true,
+              "timeframe": "1h",
+              "type": "indicator_condition",
+              "value": 20,
+              "weight": 100
+            }
+          ],
+          "stage": "filter"
+        }
+      ],
+      "entry_action": {
+        "enabled": true,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.5,
+        "mode": "percent_pullback",
+        "timeout_candles": 3
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "mode": "fixed",
+        "name": "fixed",
+        "parameters": {},
+        "timeframe": "1h"
+      },
+      "id": "btcusd_price_aware_research_v2",
+      "market": "crypto",
+      "name": "BTCUSD Price-Aware Research Strategy v2",
+      "risk_policy": {
+        "lot_size": 0.001,
+        "max_leverage": 2.0,
+        "max_open_positions": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 90,
+        "risk_per_trade_pct": 1.0,
+        "stop_loss": 1.0,
+        "stop_unit": "atr",
+        "target": 0.75,
+        "target_unit": "r_multiple"
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "draft",
+      "symbols": [
+        "BTCUSD"
+      ],
+      "tags": [
+        "research-selected",
+        "price-aware",
+        "unpromoted",
+        "paper-only"
+      ]
+    },
+    "btcusd_research_selected_v1": {
+      "condition_groups": [
+        {
+          "enabled": true,
+          "id": "entry_confirmation",
+          "label": "Entry confirmation",
+          "minimum_score": 100,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "ema_20_50",
+              "indicator": "ema_fast_slow",
+              "operator": "supports_direction",
+              "params": {
+                "fast": 20,
+                "slow": 50
+              },
+              "required": false,
+              "timeframe": "1h",
+              "type": "indicator_condition",
+              "weight": 100
+            },
+            {
+              "enabled": true,
+              "id": "range_breakout",
+              "indicator": "range_breakout",
+              "operator": "supports_direction",
+              "params": {
+                "lookback": 20
+              },
+              "required": false,
+              "timeframe": "1h",
+              "type": "indicator_condition",
+              "weight": 100
+            }
+          ],
+          "stage": "entry"
+        }
+      ],
+      "entry_action": {
+        "enabled": true,
+        "fallback": "skip",
+        "mode": "paper_market",
+        "timeout_candles": 1
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "mode": "fixed",
+        "name": "fixed_with_opposite_signal",
+        "risk_reward_mode": "fixed",
+        "timeframe": "1h"
+      },
+      "id": "btcusd_research_selected_v1",
+      "market": "crypto",
+      "name": "BTCUSD Research-Selected Strategy v1",
+      "risk_policy": {
+        "max_daily_loss": 4500,
+        "max_open_positions": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 90,
+        "max_trades_per_day": 6,
+        "stop_loss": 1500,
+        "target": 2000
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "draft",
+      "symbols": [
+        "BTCUSD"
+      ],
+      "tags": [
+        "research-selected",
+        "h4_breakout_trend",
+        "completed-candles",
+        "unpromoted"
+      ]
+    },
+    "btcusd_robust_builder_search_v1": {
+      "condition_groups": [
+        {
+          "enabled": true,
+          "id": "entry_confirmation",
+          "label": "Entry confirmation",
+          "minimum_score": 100,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "structure",
+              "indicator": "hh_ll_structure",
+              "operator": "supports_direction",
+              "params": {
+                "lookback": 6
+              },
+              "required": false,
+              "timeframe": "1h",
+              "type": "indicator_condition",
+              "weight": 100
+            },
+            {
+              "enabled": true,
+              "id": "order_block_invalidation",
+              "indicator": "order_block_invalidation",
+              "operator": "supports_direction",
+              "params": {
+                "impulse_multiplier": 1.5,
+                "lookback": 12
+              },
+              "required": false,
+              "timeframe": "1h",
+              "type": "indicator_condition",
+              "weight": 100
+            }
+          ],
+          "stage": "entry"
+        },
+        {
+          "enabled": true,
+          "id": "market_filters",
+          "label": "Market filters",
+          "minimum_score": 100,
+          "operator": "ALL",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "adx",
+              "indicator": "adx",
+              "operator": ">=",
+              "params": {
+                "period": 14
+              },
+              "required": true,
+              "timeframe": "1h",
+              "type": "indicator_condition",
+              "value": 25,
+              "weight": 100
+            }
+          ],
+          "stage": "filter"
+        }
+      ],
+      "entry_action": {
+        "enabled": true,
+        "fallback": "skip",
+        "mode": "paper_market",
+        "timeout_candles": 1
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "mode": "fixed",
+        "name": "fixed_with_opposite_signal",
+        "risk_reward_mode": "fixed",
+        "timeframe": "1h"
+      },
+      "id": "btcusd_robust_builder_search_v1",
+      "market": "crypto",
+      "name": "BTCUSD Robust Builder Search v1",
+      "risk_policy": {
+        "max_daily_loss": 9000,
+        "max_open_positions": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 90,
+        "max_trades_per_day": 6,
+        "stop_loss": 3000,
+        "target": 250
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "draft",
+      "symbols": [
+        "BTCUSD"
+      ],
+      "tags": [
+        "optimized",
+        "walk-forward",
+        "completed-candles",
+        "unpromoted"
+      ]
+    },
+    "crypto_default": {
+      "condition_groups": [
+        {
+          "enabled": true,
+          "id": "trend",
+          "label": "Trend rules",
+          "minimum_score": 70,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "rule_1m_vwap",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": true,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 35
+            },
+            {
+              "enabled": true,
+              "id": "rule_1781883808895_216398db2dc4d8",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": true,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 15
+            },
+            {
+              "enabled": true,
+              "id": "rule_1781890096664_d847b3f846966",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": true,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 50
+            }
+          ]
+        }
+      ],
+      "entry_action": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0,
+        "min_score_while_waiting": 70,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": false,
+        "use_ma_pullback": false,
+        "use_vwap_pullback": false
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "name": "ema_reversal",
+        "parameters": {
+          "atr_stop_multiplier": 2,
+          "atr_target_multiplier": 3,
+          "min_hold_bars": 5
+        },
+        "risk_reward_mode": "dynamic_exit",
+        "timeframe": "15m"
+      },
+      "id": "crypto_default",
+      "market": "crypto",
+      "name": "Crypto Unified Profile",
+      "risk_policy": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 1000,
+        "max_loss_per_trade": 100,
+        "max_open_positions": 6,
+        "max_open_risk": 600,
+        "max_position_value": 5000,
+        "max_positions_per_symbol": 3,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30,
+        "max_trades_per_day": 20,
+        "min_risk_reward": 2,
+        "stop_loss": 100,
+        "target": 300
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "paper",
+      "symbols": [
+        "BTCUSD",
+        "ETHUSD"
+      ]
+    },
+    "crypto_default_copy_1781979437628": {
+      "condition_groups": [
+        {
+          "enabled": true,
+          "id": "trend",
+          "label": "Trend rules",
+          "minimum_score": 70.0,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "rule_1m_vwap",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": true,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 35.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1781883808895_216398db2dc4d8",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": true,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 15.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1781890096664_d847b3f846966",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": true,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 50.0
+            }
+          ]
+        }
+      ],
+      "entry_action": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.0,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": false,
+        "use_ma_pullback": false,
+        "use_vwap_pullback": false
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "name": "ema_reversal",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "dynamic_exit",
+        "timeframe": "15m"
+      },
+      "id": "crypto_default_copy_1781979437628",
+      "market": "crypto",
+      "name": "Crypto Unified Profile Copy",
+      "risk_policy": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 1000.0,
+        "max_loss_per_trade": 100.0,
+        "max_open_positions": 6,
+        "max_open_risk": 600.0,
+        "max_position_value": 5000.0,
+        "max_positions_per_symbol": 3,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 20,
+        "min_risk_reward": 2.0,
+        "stop_loss": 100.0,
+        "target": 300.0
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "archived",
+      "symbols": [
+        "BTCUSD",
+        "ETHUSD"
+      ],
+      "updated_at": "2026-06-20T18:17:19.831476+00:00"
+    },
+    "crypto_default_copy_1781979443891": {
+      "condition_groups": [
+        {
+          "enabled": true,
+          "id": "trend",
+          "label": "Trend rules",
+          "minimum_score": 70.0,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "rule_1m_vwap",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": true,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 35.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1781883808895_216398db2dc4d8",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": true,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 15.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1781890096664_d847b3f846966",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": true,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 50.0
+            }
+          ]
+        }
+      ],
+      "entry_action": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.0,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": false,
+        "use_ma_pullback": false,
+        "use_vwap_pullback": false
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "name": "ema_reversal",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "dynamic_exit",
+        "timeframe": "15m"
+      },
+      "id": "crypto_default_copy_1781979443891",
+      "market": "crypto",
+      "name": "Crypto Unified Profile Copy",
+      "risk_policy": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 1000.0,
+        "max_loss_per_trade": 100.0,
+        "max_open_positions": 6,
+        "max_open_risk": 600.0,
+        "max_position_value": 5000.0,
+        "max_positions_per_symbol": 3,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 20,
+        "min_risk_reward": 2.0,
+        "stop_loss": 100.0,
+        "target": 300.0
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "archived",
+      "symbols": [
+        "BTCUSD",
+        "ETHUSD"
+      ],
+      "updated_at": "2026-06-20T18:17:25.414238+00:00"
+    },
+    "nse_default": {
+      "condition_groups": [
+        {
+          "enabled": false,
+          "id": "trend",
+          "label": "Trend rules",
+          "minimum_score": 60.0,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "rule_1m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 100.0
+            }
+          ]
+        }
+      ],
+      "entry_action": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.25,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": false,
+        "use_ma_pullback": false,
+        "use_vwap_pullback": true
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "name": "hh_ll_break",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "dynamic_exit",
+        "timeframe": "1m"
+      },
+      "id": "nse_default",
+      "market": "nse",
+      "name": "NSE Unified Profile",
+      "risk_policy": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 3000.0,
+        "max_loss_per_trade": 1000.0,
+        "max_open_positions": 3,
+        "max_open_risk": 3000.0,
+        "max_position_value": 10000.0,
+        "max_positions_per_symbol": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 5,
+        "min_risk_reward": 1.5,
+        "stop_loss": 1000.0,
+        "target": 2000.0
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "paper",
+      "symbols": []
+    },
+    "nse_default_copy_1783944288507": {
+      "condition_groups": [
+        {
+          "enabled": false,
+          "id": "trend",
+          "label": "Trend rules",
+          "minimum_score": 60.0,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "rule_1m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 100.0
+            }
+          ]
+        }
+      ],
+      "entry_action": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.25,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": false,
+        "use_ma_pullback": false,
+        "use_vwap_pullback": true
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "name": "hh_ll_break",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "dynamic_exit",
+        "timeframe": "1m"
+      },
+      "id": "nse_default_copy_1783944288507",
+      "market": "nse",
+      "name": "NSE Unified Profile Copy",
+      "risk_policy": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 3000.0,
+        "max_loss_per_trade": 1000.0,
+        "max_open_positions": 3,
+        "max_open_risk": 3000.0,
+        "max_position_value": 10000.0,
+        "max_positions_per_symbol": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 5,
+        "min_risk_reward": 1.5,
+        "stop_loss": 1000.0,
+        "target": 2000.0
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "archived",
+      "symbols": [],
+      "updated_at": "2026-07-13T12:04:51.175096+00:00"
+    },
+    "shared_default": {
+      "condition_groups": [
+        {
+          "enabled": false,
+          "id": "trend",
+          "label": "Trend rules",
+          "minimum_score": 60.0,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "rule_1m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 10.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 10.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 6.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 8.75
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 8.75
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 5.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 6.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 6.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 3.75
+            }
+          ]
+        }
+      ],
+      "entry_action": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.25,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": true,
+        "use_ma_pullback": true,
+        "use_vwap_pullback": true
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "name": "fixed",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "fixed",
+        "timeframe": "1m"
+      },
+      "id": "shared_default",
+      "market": "shared",
+      "name": "Shared Unified Profile",
+      "risk_policy": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 3000.0,
+        "max_loss_per_trade": 1000.0,
+        "max_open_positions": 3,
+        "max_open_risk": 3000.0,
+        "max_position_value": 10000.0,
+        "max_positions_per_symbol": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 5,
+        "min_risk_reward": 1.5,
+        "stop_loss": 1000.0,
+        "target": 2000.0
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "paper",
+      "symbols": []
+    },
+    "shared_default_copy_1781979420111": {
+      "condition_groups": [
+        {
+          "enabled": false,
+          "id": "trend",
+          "label": "Trend rules",
+          "minimum_score": 60.0,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "rule_1m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 10.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 10.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 6.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 8.75
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 8.75
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 5.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 6.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 6.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 3.75
+            }
+          ]
+        }
+      ],
+      "entry_action": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.25,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": true,
+        "use_ma_pullback": true,
+        "use_vwap_pullback": true
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "name": "fixed",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "fixed",
+        "timeframe": "1m"
+      },
+      "id": "shared_default_copy_1781979420111",
+      "market": "shared",
+      "name": "Shared Unified Profile Copy",
+      "risk_policy": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 3000.0,
+        "max_loss_per_trade": 1000.0,
+        "max_open_positions": 3,
+        "max_open_risk": 3000.0,
+        "max_position_value": 10000.0,
+        "max_positions_per_symbol": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 5,
+        "min_risk_reward": 1.5,
+        "stop_loss": 1000.0,
+        "target": 2000.0
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "archived",
+      "symbols": [],
+      "updated_at": "2026-06-20T18:17:22.517938+00:00"
+    },
+    "shared_default_copy_1781979420111_copy_1781979428613": {
+      "condition_groups": [
+        {
+          "enabled": false,
+          "id": "trend",
+          "label": "Trend rules",
+          "minimum_score": 60.0,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "rule_1m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 10.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 10.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 6.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 8.75
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 8.75
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 5.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 6.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 6.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 3.75
+            }
+          ]
+        }
+      ],
+      "entry_action": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.25,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": true,
+        "use_ma_pullback": true,
+        "use_vwap_pullback": true
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "name": "fixed",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "fixed",
+        "timeframe": "1m"
+      },
+      "id": "shared_default_copy_1781979420111_copy_1781979428613",
+      "market": "shared",
+      "name": "Shared Unified Profile Copy Copy",
+      "risk_policy": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 3000.0,
+        "max_loss_per_trade": 1000.0,
+        "max_open_positions": 3,
+        "max_open_risk": 3000.0,
+        "max_position_value": 10000.0,
+        "max_positions_per_symbol": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 5,
+        "min_risk_reward": 1.5,
+        "stop_loss": 1000.0,
+        "target": 2000.0
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "archived",
+      "symbols": [],
+      "updated_at": "2026-06-20T18:17:16.022111+00:00"
+    },
+    "shared_default_copy_1782634375385": {
+      "condition_groups": [
+        {
+          "enabled": false,
+          "id": "trend",
+          "label": "Trend rules",
+          "minimum_score": 60.0,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "rule_1m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 10.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 10.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 6.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 8.75
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 8.75
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 5.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 6.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 6.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 3.75
+            }
+          ]
+        }
+      ],
+      "entry_action": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.25,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": true,
+        "use_ma_pullback": true,
+        "use_vwap_pullback": true
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "name": "fixed",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "fixed",
+        "timeframe": "1m"
+      },
+      "id": "shared_default_copy_1782634375385",
+      "market": "shared",
+      "name": "Shared Unified Profile Copy",
+      "risk_policy": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 3000.0,
+        "max_loss_per_trade": 1000.0,
+        "max_open_positions": 3,
+        "max_open_risk": 3000.0,
+        "max_position_value": 10000.0,
+        "max_positions_per_symbol": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 5,
+        "min_risk_reward": 1.5,
+        "stop_loss": 1000.0,
+        "target": 2000.0
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "archived",
+      "symbols": [],
+      "updated_at": "2026-06-28T08:13:11.968466+00:00"
+    },
+    "shared_default_copy_1782634375385_copy_1782634380100": {
+      "condition_groups": [
+        {
+          "enabled": false,
+          "id": "trend",
+          "label": "Trend rules",
+          "minimum_score": 60.0,
+          "operator": "WEIGHTED",
+          "rules": [
+            {
+              "enabled": true,
+              "id": "rule_1m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 10.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 10.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_1m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "1m",
+              "type": "indicator_condition",
+              "weight": 6.0
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 8.75
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 8.75
+            },
+            {
+              "enabled": true,
+              "id": "rule_5m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "5m",
+              "type": "indicator_condition",
+              "weight": 5.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_ema_9_21",
+              "indicator": "ema_9_21",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 6.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_supertrend",
+              "indicator": "supertrend",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 6.25
+            },
+            {
+              "enabled": true,
+              "id": "rule_15m_macd",
+              "indicator": "macd",
+              "operator": "supports_direction",
+              "params": {},
+              "required": false,
+              "timeframe": "15m",
+              "type": "indicator_condition",
+              "weight": 3.75
+            }
+          ]
+        }
+      ],
+      "entry_action": {
+        "enabled": false,
+        "fallback": "skip",
+        "max_pullback_unit": "percent",
+        "max_pullback_value": 0.25,
+        "min_score_while_waiting": 70.0,
+        "mode": "market",
+        "timeout_candles": 5,
+        "use_liquidity_pullback": true,
+        "use_ma_pullback": true,
+        "use_vwap_pullback": true
+      },
+      "execution": {
+        "live_enabled": false,
+        "mode": "paper"
+      },
+      "exit_action": {
+        "name": "fixed",
+        "parameters": {
+          "atr_stop_multiplier": 2.0,
+          "atr_target_multiplier": 3.0,
+          "min_hold_bars": 5.0
+        },
+        "risk_reward_mode": "fixed",
+        "timeframe": "1m"
+      },
+      "id": "shared_default_copy_1782634375385_copy_1782634380100",
+      "market": "shared",
+      "name": "Shared Unified Profile Copy Copy",
+      "risk_policy": {
+        "max_average_reentries": 1,
+        "max_daily_loss": 3000.0,
+        "max_loss_per_trade": 1000.0,
+        "max_open_positions": 3,
+        "max_open_risk": 3000.0,
+        "max_position_value": 10000.0,
+        "max_positions_per_symbol": 1,
+        "max_slippage_pct": 0.1,
+        "max_spread_pct": 0.2,
+        "max_stale_data_seconds": 30.0,
+        "max_trades_per_day": 5,
+        "min_risk_reward": 1.5,
+        "stop_loss": 1000.0,
+        "target": 2000.0
+      },
+      "schema_version": "strategy_builder.v1",
+      "status": "archived",
+      "symbols": [],
+      "updated_at": "2026-06-28T08:13:07.372754+00:00"
+    }
+  }
+}

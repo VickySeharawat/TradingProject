@@ -1,0 +1,11 @@
+{
+  "exchange": "NSE",
+  "dataset": "NIFTY BANK historical index data",
+  "market_from": "2026-06-01",
+  "market_to": "2026-06-05",
+  "retrieved_at": "2026-06-07",
+  "page_url": "https://www.nseindia.com/reports-indices-historical-index-data",
+  "data_url": "https://www.nseindia.com/api/historicalOR/indicesHistory?indexType=NIFTY%20BANK&from=01-06-2026&to=05-06-2026&csv=true",
+  "column_definition_url": "https://www.nseindia.com/json/historical/indices-history.json",
+  "sha256": "e74600d55d4420a020a7e148615e66431eb8b37afa615327470d35fda772a82c"
+}

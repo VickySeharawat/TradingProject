@@ -1,0 +1,16 @@
+{
+  "constituents": [
+    {
+      "symbol": "HDFCBANK",
+      "sector": "BANKS",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    },
+    {
+      "symbol": "ICICIBANK",
+      "sector": "BANKS",
+      "exchange_segment": "nse_cm",
+      "weight": 1.0
+    }
+  ]
+}

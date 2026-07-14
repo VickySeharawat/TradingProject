@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install backend and test tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . pytest pytest-cov pip-audit
+      - name: Dependency consistency
+        run: python -m pip check
+      - name: Dependency security audit
+        if: matrix.python-version == '3.12'
+        run: python -m pip_audit
+      - name: Backend tests and coverage
+        run: >-
+          python -W error::ResourceWarning -m pytest
+          --cov=trading_ai
+          --cov-report=term-missing
+          --cov-fail-under=80
+          -q
+
+  dashboard:
+    name: Crypto workstation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  nse-dashboard:
+    name: NSE workstation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nse-dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: nse-dashboard/package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  fullstack:
+    name: Real UI-to-backend journey
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Install backend
+        working-directory: .
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Real UI-to-backend test
+        env:
+          LIVE_TRADING_ENABLED: "false"
+          DELTA_ENVIRONMENT: testnet
+        run: npm run test:fullstack

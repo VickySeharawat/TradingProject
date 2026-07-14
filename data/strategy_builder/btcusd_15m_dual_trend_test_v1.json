@@ -1,0 +1,95 @@
+{
+  "schema_version": "strategy_builder.v1",
+  "id": "btcusd_15m_dual_trend_test_v1",
+  "name": "BTCUSD 15m Dual-Trend Test v1",
+  "market": "crypto",
+  "status": "draft",
+  "symbols": [
+    "BTCUSD"
+  ],
+  "tags": [
+    "research",
+    "trend",
+    "completed-candles"
+  ],
+  "condition_groups": [
+    {
+      "id": "entry_trend_confirmation",
+      "label": "15m dual-trend confirmation",
+      "stage": "entry",
+      "enabled": true,
+      "operator": "WEIGHTED",
+      "minimum_score": 100,
+      "rules": [
+        {
+          "id": "ema_20_50_15m",
+          "type": "indicator_condition",
+          "enabled": true,
+          "required": true,
+          "timeframe": "15m",
+          "indicator": "ema_fast_slow",
+          "operator": "supports_direction",
+          "weight": 45,
+          "params": {
+            "fast": 20,
+            "slow": 50
+          }
+        },
+        {
+          "id": "supertrend_10_3_15m",
+          "type": "indicator_condition",
+          "enabled": true,
+          "required": true,
+          "timeframe": "15m",
+          "indicator": "supertrend",
+          "operator": "supports_direction",
+          "weight": 35,
+          "params": {
+            "atr_period": 10,
+            "multiplier": 3
+          }
+        },
+        {
+          "id": "adx_14_15m",
+          "type": "indicator_condition",
+          "enabled": true,
+          "required": true,
+          "timeframe": "15m",
+          "indicator": "adx",
+          "operator": ">=",
+          "value": 20,
+          "weight": 20,
+          "params": {
+            "period": 14
+          }
+        }
+      ]
+    }
+  ],
+  "entry_action": {
+    "enabled": true,
+    "mode": "paper_market",
+    "fallback": "skip",
+    "timeout_candles": 1
+  },
+  "exit_action": {
+    "name": "fixed",
+    "mode": "fixed",
+    "timeframe": "15m",
+    "risk_reward_mode": "fixed"
+  },
+  "risk_policy": {
+    "stop_loss": 1500,
+    "target": 3000,
+    "max_open_positions": 1,
+    "max_daily_trades": 6,
+    "max_daily_loss": 4500,
+    "max_spread_pct": 0.2,
+    "max_slippage_pct": 0.1,
+    "max_stale_data_seconds": 30
+  },
+  "execution": {
+    "mode": "paper",
+    "live_enabled": false
+  }
+}
